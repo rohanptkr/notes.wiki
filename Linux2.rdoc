@@ -1,6 +1,6 @@
 
-What is linux ?
-== Linux is a free , open-source operating system known for its flexibility, stability, and strong security.
+== What is linux ?
+=== Linux is a free , open-source operating system known for its flexibility, stability, and strong security.
 
 
 Operating System - 
