@@ -16,8 +16,8 @@ Operating System
 Hardware
 
 
-Different Operating systems (OS) -
-Manage hardware and software, with major types including desktop (Windows, macOS, Linux)
+Differenttypes of Operating systems (OS) - 
+ Windows, macOS, Linux
 
 
 Diff bw Windows and Linux
@@ -26,6 +26,7 @@ Diff bw Windows and Linux
 
  Linux - Linux is free of cost.
  Windows - Windows is paid and requires a license.
+
 
 
 Linux distribution ,Types of distributions/versions
@@ -89,120 +90,124 @@ cat > newfile.txt  - Create a new file interactively
 cat file1.txt >> file2.txt  - Append one file into another
 
 Difference between more and cat command in Linux
-cat - Displays the entire content instantly.
-more - Displays content page-by-page.
+ cat - Displays the entire content instantly.
+ more - Displays content page-by-page.
+ more logfile.txt  - View a file page‑by‑page
 
-more
-more logfile.txt  - View a file page‑by‑page
-Cat , less, vi ,nano  - to read files
-Free -h 
-head
-head file.txt  - Display first 10 lines
-head -5 file.txt  - Display first 5 lines
-head -n -5 file.txt  - Display all lines except last N
+To read files we can use below commands
+ cat , less, vi ,nano  - 
 
-tail
-tail file.txt  - Display last 10 lines
-tail -20 file.txt  -  Display last N lines
-tail -f app.log  - Real‑time log monitoring 
+To see free memory, used memory
+ Free -h 
 
-touch
-touch file.txt  - Create an empty file
-touch -r source.txt target.txt  - Copy timestamp from another file
+head command use
+ head file.txt  - Display first 10 lines
+ head -5 file.txt  - Display first 5 lines
+ head -n -5 file.txt  - Display all lines except last N
+
+
+tail command use
+ tail file.txt  - Display last 10 lines
+ tail -20 file.txt  -  Display last N lines
+ tail -f app.log  - Real‑time log monitoring 
+
+touch command use
+ touch file.txt  - Create an empty file
+ touch -r source.txt target.txt  - Copy timestamp from another file
+ 
 Uptime - uptime command shows how long the system has been running along with load information.
 
-rm
-rm file.txt  - Remove file
-rm -i file.txt - Ask before every delete
-rm -f file.txt  - Force delete
-rm -rf mydir  -  Force remove directory
+rm command use
+ rm file.txt  - Remove file
+ rm -i file.txt - Ask before every delete
+ rm -f file.txt  - Force delete
+ rm -rf mydir  -  Force remove directory
 
 
-ifconfig - to check ip address
-
-crontab
-crontab -e - to edit/modify
-crontab -l - to list
+To check ip address
+ ifconfig, ipaddr, ipconfig 
 
 
-#! is called the shebang
+crontab commands
+ crontab -e - to edit/modify
+ crontab -l - to list
 
-/bin/bash tells the system:
-Run this script using the Bash shell
+Bash scripting questions
+ #! is called the shebang
+ /bin/bash tells the system to Run this script using the Bash shell
 
-set -e : add this in your shell script to run shell script in debug mode.
+set -e
+ add this in your shell script to run shell script in debug mode.
+ bash -x script.sh --> to run the script in debug mode (runtime command)
 
-runtime command
-bash -x script.sh   -- to run the script in debug mode
 
-what is swap memory
-Swap memory is disk space that we can use when the RAM is exhausted
+what is swap memory ?
+ Swap memory is disk space that we can use when the RAM is exhausted
 
-sudoers files
-This file controls which users or groups can run commands as root.
+what is sudoers files used for ?
+ This file controls which users or groups can run commands as root.
 
 user‑management files
-/etc/passwd  --> stores basic info about users  
-( amisha:x:1001:1001:Amisha Chavhan:/home/amisha:/bin/bash)
+ /etc/passwd  --> stores basic info about users  
+ ( amisha:x:1001:1001:Amisha Chavhan:/home/amisha:/bin/bash)
 
-/etc/shadow  -->stores the password and more details like expiry , aging ,locking 
+ /etc/shadow  -->stores the password and more details like expiry , aging ,locking 
  (amisha:$6$xyzHASH:19400:0:99999:7:::)
 
-/etc/group  -->stores groups information, Which users belong to which group  
-(developers:x:1002:amisha,shruti,samadhan)
+ /etc/group  -->stores groups information, Which users belong to which group  
+ (developers:x:1002:amisha,shruti,samadhan)
+
 
 what is the purpose of the /etc/fstab file?
--The /etc/fstab file contains information about file systems and their mount points, specifying how and where they should be mounted
+ The /etc/fstab file contains information about file systems and their mount points, specifying how and where they should be mounted
 	
- What is the purpose of the /etc/hosts file?
-the /etc/hosts file maps hostnames to IP addresses, providing a way to associate names with IP addresses without using DNS.
+What is the purpose of the /etc/hosts file?
+ the /etc/hosts file maps hostnames to IP addresses, providing a way to associate names with IP addresses without using DNS.
 	
-managing users, groups
-to create a user --> sudo useradd -m -G <group> <user>
+Managing users, groups
+ to create a user --> sudo useradd -m -G <group> <user>
 -m
 -G
-to delete a user --> sudo userdel -r amisha
-to create a group--> sudo groupadd developers
-to delete a group --> sudo groupdel developers 
-to change user password--> passwd
-to change user password expiry information --> chage 
-
-managing file permissions
-chmod -R 421 filename/directory
+ to delete a user --> sudo userdel -r amisha
+ to create a group--> sudo groupadd developers
+ to delete a group --> sudo groupdel developers 
+ to change user password--> passwd
+ to change user password expiry information --> chage 
 
 
-managing file partitions
-fdisk -l   --> list all partitions
-lsblk   --> list block devices
-mount /dev/sdb dirname  --> mounts a partition to a directory
-umount   -->detached partition from a directory
+Managing file permissions
+ chmod -R 421 filename/directory
 
 
-managing services and processes
-jobs -- to list running process
-bg -- to list background process
-fg -- to list foreground processes
-ps -ef -- to see all processes
-top --shows all running processes in interactive mode
-free -h -- display the amount of free and used memory in the system
-kill pid -- to kill  a process
-kill -9 pid -- to forcefully kill the process
-nice/renice -- to change the priority of the process
-nice -n <nice value> <process name>  ex: nice -n 18 firefox
+Managing file partitions
+ fdisk -l   --> list all partitions
+ lsblk   --> list block devices
+ mount /dev/sdb dirname  --> mounts a partition to a directory
+ umount   -->detached partition from a directory
 
 
-password less authentication
-step 1: ssh-keygen  
+Managing services and processes
+ jobs -- to list running process
+ bg -- to list background process
+ fg -- to list foreground processes
+ ps -ef -- to see all processes
+ top --shows all running processes in interactive mode
+ free -h -- display the amount of free and used memory in the system
+ kill pid -- to kill  a process
+ kill -9 pid -- to forcefully kill the process
+ nice/renice -- to change the priority of the process
+ nice -n <nice value> <process name>  ex: nice -n 18 firefox
+
+
+How to set password less authentication?
+ step 1: ssh-keygen  
   	~/.ssh/id_rsa        (private key)
 	~/.ssh/id_rsa.pub    (public key)
-
-
-step 2: Public key remote server var copy kara  
-ssh-copy-id user@IP  
-ssh-copy-id amisha@192.168.1.10
-
+ step 2: Public key remote server var copy kara  
+  ssh-copy-id user@IP  
+  ssh-copy-id amisha@192.168.1.10
 step 3: Test password‑less login
-ssh amisha@192.168.1.10
+  ssh amisha@192.168.1.10
 
 
 scp command
