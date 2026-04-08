@@ -64,6 +64,65 @@ More - Displays content page-by-page.
   Depends on where you are when you run the command
 
 6) Command to check kernel version. 
+-  
+
+7) Help commands
+-  whatis date
+   man date
+   date --help
+   appropos
+
+8) types of shell
+   borne shell
+   bourne again shell (bash)
+   csh shell
+   korn shell
+   zsh shell
+
+9) uname command is used for what
+-  to get the kernel details
+   uname -r is used to get the kernel version 
+
+10) explain linux file system hirearchy
+-  At the top of the Linux filesystem is the root directory /.
+
+  /  : The top-level directory. Contains all other directories. You must have root (sudo) privileges to make system-level changes here
+  ├── bin : Essential User Binaries. Contains critical command-line tools needed for basic system operation. eg: ls, cp, cat, mv
+  ├── boot : boot loader files. The system firmware (BIOS/UEFI) needs direct access to these files during startup.
+  ├── dev  : /dev — Device Files. Purpose: Represents hardware devices as files 
+       Examples: /dev/sda – hard disk
+       /dev/sda1 – disk partition
+       /dev/usb0 – USB device
+       /dev/null – ignores output
+       /dev/tty – terminal device
+  ├── etc : /etc — System Configuration. Stores configuration files for the system and applications.
+          Examples:
+          /etc/passwd – user accounts
+          /etc/hosts – hostname mappings
+          /etc/fstab – filesystem mount table
+          /etc/ssh/sshd_config – SSH config
+  ├── home : Personal directories for each user.
+  ├── lib  : Essential Shared Libraries. Contains shared libraries required by binaries in /bin and /sbin.
+  ├── media : Automatic mount point for removable devices.
+  ├── mnt  : Used for manual or temporary mounts
+  ├── opt  : Holds third-party or custom-installed software
+  ├── tmp  : Stores short-lived temporary files created by applications. eg: Installation temp files. Runtime scratch files.
+  └── var : Stores data that changes frequently. eg: log, mail, spool, cache.
+
+
+
+11) Linux Package Manager
+rpm, yum, dphg, apt, dnf
+
+12) How do i view a file size ?
+-  du -sh
+   ls -lh file1.txt
+
+13) VI editor modes
+-   COMMAND MODE:- : (i/a/o)  i= inset, a= paste after cursor, o=enter new line below.
+    INSERT MODE:- edit file, add text, remove text.
+    LAST LINE:- save, quit, search
+
 7) How to create a new user and add it as sudo? 
 8) Command to check if a process called "a" is running or not. If running how stop it. 
 9) Command to list all files less than 5mb. 
