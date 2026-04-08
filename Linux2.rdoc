@@ -201,8 +201,8 @@ Managing services and processes
 
 How to set password less authentication?
  step 1: ssh-keygen  
-  	~/.ssh/id_rsa        (private key)
-	~/.ssh/id_rsa.pub    (public key)
+  ~/.ssh/id_rsa        (private key)
+  ~/.ssh/id_rsa.pub    (public key)
  step 2: Public key remote server var copy kara  
   ssh-copy-id user@IP  
   ssh-copy-id amisha@192.168.1.10
