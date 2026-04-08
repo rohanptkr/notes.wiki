@@ -55,6 +55,14 @@ More - Displays content page-by-page.
 ``COMMAND: The name of the command that started the process.``
 
 
+10) Absolute vs Relative path
+- An Absolute path always starts from the root directory (/)
+  It shows the full path, regardless of your current location
+  It does not change based on where you are in the filesystem
+- A relative path is defined relative to your current directory
+  Does not start with /
+  Depends on where you are when you run the command
+
 6) Command to check kernel version. 
 7) How to create a new user and add it as sudo? 
 8) Command to check if a process called "a" is running or not. If running how stop it. 
