@@ -1,7 +1,7 @@
 Linux Interview Questions
 
 1) What are Different OS have you Familiar with and worked on?
-  OS is interface between the user and the computer.
+ OS is interface between the user and the computer.
 
 types -
 Windows
