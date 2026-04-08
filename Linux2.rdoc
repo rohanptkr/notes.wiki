@@ -163,6 +163,7 @@ what is the purpose of the /etc/fstab file?
 	
 What is the purpose of the /etc/hosts file?
  the /etc/hosts file maps hostnames to IP addresses, providing a way to associate names with IP addresses without using DNS.
+
 	
 Managing users, groups
  to create a user --> sudo useradd -m -G <group> <user>
@@ -203,9 +204,11 @@ How to set password less authentication?
  step 1: ssh-keygen  
   ~/.ssh/id_rsa        (private key)
   ~/.ssh/id_rsa.pub    (public key)
+
  step 2: Public key remote server var copy kara  
   ssh-copy-id user@IP  
   ssh-copy-id amisha@192.168.1.10
+
  step 3: Test password‑less login
   ssh amisha@192.168.1.10
 
@@ -235,7 +238,7 @@ Service management commands
  chkconfig nginx on ---> enable service at boot
 
 
-What is diff bw soft link and hard link ?
+What is the diff bw soft link and hard link ?
  soft link: 
    It is a shortcut/reference to the original file or directory
    It stores the path of the original file
