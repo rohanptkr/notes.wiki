@@ -31,29 +31,28 @@ Diff bw yum and apt?
 - YUM and APT are command-line package managers used to install, update, and remove software on Linux, with YUM serving Red Hat-based systems (RHEL, CentOS, Fedora) using .rpm packages, and APT serving Debian-based systems (Ubuntu, Debian) using .deb packages.
 
 
-how to list only directories in Linux
+6) how to list only directories in Linux
 - ls -d
 
-difference between more and cat command in Linux
+7) difference between more and cat command in Linux
 - cat - Displays the entire content instantly.
 More - Displays content page-by-page.
 
-ln -s filename link - Create symbolic link link to file
-top -Display all running process
+8) ln -s filename link - Create symbolic link link to file
+9) top -Display all running process
 
-
-top 
-PID: Shows task’s unique process id.
-USER: User name of owner of task.
-PR: The process’s priority. The lower the number, the higher the priority.
-NI: Represents a Nice Value of task. A Negative nice value implies higher priority, and positive Nice value means lower priority.
-VIRT: Total virtual memory used by the task.
-RES: How much physical RAM the process is using, measured in kilobytes.
-SHR: Represents the Shared Memory size (kb) used by a task.
-%CPU: Represents the CPU usage.
-%MEM: Shows the Memory usage of task.
-TIME+: CPU Time, the same as ‘TIME’, but reflecting more granularity through hundredths of a second.
-COMMAND: The name of the command that started the process.
+``top ``
+``PID: Shows task’s unique process id.``
+``USER: User name of owner of task.``
+``PR: The process’s priority. The lower the number, the higher the priority.``
+``NI: Represents a Nice Value of task. A Negative nice value implies higher priority, and positive Nice value means lower priority.``
+``VIRT: Total virtual memory used by the task.``
+``RES: How much physical RAM the process is using, measured in kilobytes.``
+``SHR: Represents the Shared Memory size (kb) used by a task.``
+``%CPU: Represents the CPU usage.``
+``%MEM: Shows the Memory usage of task.``
+``TIME+: CPU Time, the same as ‘TIME’, but reflecting more granularity through hundredths of a second.``
+``COMMAND: The name of the command that started the process.``
 
 
 6) Command to check kernel version. 
