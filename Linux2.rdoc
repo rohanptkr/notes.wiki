@@ -206,45 +206,45 @@ How to set password less authentication?
  step 2: Public key remote server var copy kara  
   ssh-copy-id user@IP  
   ssh-copy-id amisha@192.168.1.10
-step 3: Test password‑less login
+ step 3: Test password‑less login
   ssh amisha@192.168.1.10
 
 
-scp command
-scp -r filename user@ip:/dirpath/
+secure copy (scp) command
+ scp -r filename user@ip:/dir-path/
 
 
-networking commands
-curl -l <url>
-netstat -tuln -- to see which ports are currently listing on your machine
-nslookup/dig -- troubleshoot DNS issue
-ping -- to check connectivity bw servers
+Networking commands
+ curl -l <url>
+ netstat -tuln -- to see which ports are currently listing on your machine
+ nslookup/dig -- troubleshoot DNS issue
+ ping -- to check connectivity bw servers
 
 
-service management
-systemctl start docker --> to start docker service
-systemctl start service_name
-systemctl stop service_name
-systemctl restart service_name
-systemctl status service_name
-systemctl enable nginx ---> to enable a service
+Service management commands
+ systemctl start docker --> to start docker service
+ systemctl start service_name
+ systemctl stop service_name
+ systemctl restart service_name
+ systemctl status service_name
+ systemctl enable nginx ---> to enable a service
 
-service service_name start
-service service_name stop
-service service_name restart
-chkconfig nginx on ---> enable service at boot
+ service service_name start
+ service service_name stop
+ service service_name restart
+ chkconfig nginx on ---> enable service at boot
 
 
-Diff bw soft link and hard link
-soft link: 
-It is a shortcut/reference to the original file or directory
-It stores the path of the original file
-If the original file is deleted, the soft link breaks
-ln -s filename link - Create symbolic link link to file
+What is diff bw soft link and hard link ?
+ soft link: 
+   It is a shortcut/reference to the original file or directory
+   It stores the path of the original file
+   If the original file is deleted, the soft link breaks
+    ln -s filename link - Create symbolic link link to file
 
-hard link: 
-It is another name (reference) to the same inode as the original file
-Both files are equal (no original or copy)
-If the original file is deleted, the hard link still works
-Works only for files (not directories)
-ln original_file hardlink_name
+ hard link: 
+   It is another name (reference) to the same inode as the original file
+   Both files are equal (no original or copy)
+   If the original file is deleted, the hard link still works
+   Works only for files (not directories)
+   ln original_file hardlink_name
