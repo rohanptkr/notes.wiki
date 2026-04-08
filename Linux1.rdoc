@@ -10,10 +10,10 @@ Ubunto
 Mac
 
 2) What is Kernel?
-- A kernel is the heart of an operating system. It acts as a bridge between software applications and the hardware of a computer.
+ A kernel is the heart of an operating system. It acts as a bridge between software applications and the hardware of a computer.
 
 3) which Linux version you used in your project?
-- Types of Linux
+ Types of Linux
 
 Ubuntu: The most popular, user-friendly distro, ideal for newcomers, general desktop use, and beginners.
 Red Hat Enterprise Linux (RHEL): A commercial-grade distribution used for high-stability production servers and enterprise systems. - enterprise/paid version
