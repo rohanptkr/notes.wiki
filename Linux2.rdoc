@@ -27,10 +27,6 @@ Diff bw Windows and Linux
  Linux - Linux is free of cost.
  Windows - Windows is paid and requires a license.
 
-
-
-Linux distribution ,Types of distributions/versions
- A Linux distribution is an operating system built on the Linux kernel, bundled with essential software, tools, and package managers, customized to serve different users like developers, enterprises, cybersecurity professionals, and general users.
  distribution details are found in /etc/os-release.
 
 Types -
