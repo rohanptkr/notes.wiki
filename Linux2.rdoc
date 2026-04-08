@@ -21,53 +21,48 @@ Manage hardware and software, with major types including desktop (Windows, macOS
 
 
 Diff bw Windows and Linux
-Linux - It is an open-source operating system.
-Windows - It is not an open-source operating system.
+ Linux - It is an open-source operating system.
+ Windows - It is not an open-source operating system.
 
-Linux - Linux is free of cost.
-Windows - Windows is paid and requires a license.
+ Linux - Linux is free of cost.
+ Windows - Windows is paid and requires a license.
 
 
 Linux distribution ,Types of distributions/versions
-A Linux distribution is an operating system built on the Linux kernel, bundled with essential software, tools, and package managers, customized to serve different users like developers, enterprises, cybersecurity professionals, and general users.
-
-distribution details are found in /etc/os-release.
+ A Linux distribution is an operating system built on the Linux kernel, bundled with essential software, tools, and package managers, customized to serve different users like developers, enterprises, cybersecurity professionals, and general users.
+ distribution details are found in /etc/os-release.
 
 Types -
-Ubuntu - Easy installation, long-term support (LTS) versions, and a large software repository.
-Kali Linux - It is specifically designed for cybersecurity tasks such as penetration testing, digital forensics
-Debian - It is known for its stability and is often used as the base for other distros.
-CentOS - It is based on Red Hat Enterprise Linux (RHEL) and is commonly used for server environments. It’s free and offers long-term stability, which is perfect for businesses and data centers.
-Red Hat Enterprise Linux (RHEL): A commercial-grade distribution used for high-stability production servers and enterprise systems. - enterprise/paid version.
+ Ubuntu - Easy installation, long-term support (LTS) versions, and a large software repository.
+ Kali Linux - It is specifically designed for cybersecurity tasks such as penetration testing, digital forensics
+ Debian - It is known for its stability and is often used as the base for other distros.
+ CentOS - It is based on Red Hat Enterprise Linux (RHEL) and is commonly used for server environments. It’s free and offers long-term stability, which is perfect for businesses and data centers.
+ Red Hat Enterprise Linux (RHEL): A commercial-grade distribution used for high-stability production servers and enterprise systems. - enterprise/paid version.
 
 
 Kernel -
-The kernel is the core of the Linux operating system that manages hardware resources and controls communication between software and hardware.
+ The kernel is the core of the Linux operating system that manages hardware resources and controls communication between software and hardware.
 
 Check  kernel version -
-uname -r: The quickest way to see just the kernel release number.
-uname -a: Displays all system information, including the kernel version, hostname, and architecture.
+ uname -r: The quickest way to see just the kernel release number.
+ uname -a: Displays all system information, including the kernel version, hostname, and architecture.
 
 Shell -
-The shell is the command-line interface that allows users to communicate with the operating system by entering commands
-.
+ The shell is the command-line interface that allows users to communicate with the operating system by entering commands.
 
 
-Diff BW YUM and APT
-YUM and APT are command-line package managers used to install, update, and remove software on Linux.
+Diff bw YUM and APT
+ YUM and APT are command-line package managers used to install, update, and remove software on Linux.
 
 What is Package manager -
-A package manager automates the process of installing, upgrading, configuring, and removing software packages.
+ A package manager automates the process of installing, upgrading, configuring, and removing software packages.
+ YUM serving Red Hat-based systems (RHEL, CentOS, Fedora) using .rpm packages
+ APT serving Debian-based systems (Ubuntu, Debian) using .deb packages
 
-YUM serving Red Hat-based systems (RHEL, CentOS, Fedora) using .rpm packages
-APT serving Debian-based systems (Ubuntu, Debian) using .deb packages
-
-Check installed packages 
-packages contain executable programs, libraries, configuration files, and metadata required to run or support specific applications.
-
-apt list --installed : This command lists all packages installed through APT.
-rpm -qa : RedHat
-yum list installed : list and manage installed packages efficiently.
+How to heck installed packages
+ apt list --installed : This command lists all packages installed through APT.
+ rpm -qa : RedHat
+ yum list installed : list and manage installed packages efficiently.
 
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
