@@ -39,6 +39,7 @@ Diff bw yum and apt?
 More - Displays content page-by-page.
 
 8) ln -s filename link - Create symbolic link link to file
+
 9) Top command is used for 
  Display all running process
   PID: Shows task’s unique process id.
@@ -121,40 +122,74 @@ rpm, yum, dphg, apt, dnf
     INSERT MODE:- edit file, add text, remove text.
     LAST LINE:- save, quit, search
 
-7) How to create a new user and add it as sudo? 
+7) How to create a new user and add it as sudo?
+
 8) Command to check if a process called "a" is running or not. If running how stop it. 
+
 9) Command to list all files less than 5mb. 
+
 10) Hard link v/s soft link. 
+
 11) Commands to check disk space usage and free RAM. 
+
 12) What are the essential Linux commands you frequently use in your DevOps work?
+
 13) Write a Bash script to automate the deployment of an application.
+
 14) How to debug a Bash script that’s not executing as expected?
+
 15) Write a Python script to check the status of a running service on a Linux system.
+
 16) How to configure a cron job to automate a periodic task in Linux?
+
 17) What is the command to check system uptime?
+
 18) How do you create and delete users in Linux?
+
 19) What is the purpose of the chmod and chown commands?
+
 20) How do you check active processes on a system?
+
 21) How do you check the current directory in Linux?
+
 22) Command to list files and directories.
+
 23) How do you check running processes in Linux?
+
 25) What is the difference between chmod and chown?
+
 26) Explain the purpose of cron jobs.
+
 27) How can I delete a specific name from a file and move it to another file using a script?
+
 28) What’s the best way to list and display files in reverse order in Linux?
+
 29) What are Different OS have you Familiar with and worked on?
+
 30) What is the command to check system uptime?
+
 31) In Linux, how do you attach and detach a filesystem?
+
 32) How do you print the last 15 lines of a file in Linux?
+
 33) How Docker is operable on a Linux machine?
+
 34) In Linux systems there is the term Load Average? what does that mean? how it is being calculated? and in what format the load average output is?
+
 35) How do you check open ports on a Linux machine?
+
 36) How do you check if a service is running on a Linux machine?In Linux, how do you attach and detach a filesystem?
+
 37) How do you enable passwordless authentication between two servers?
+
 38) How do you find which process is using a specific port on Linux?
+
 39) How do you print the last 15 lines of a file in Linux?
+
 40) Are you working more on Linux or Windows environments?
+
 41) How would you debug high CPU usage in a Linux-based VM?
+
 42) Which version of Linux do you use?
 
 
