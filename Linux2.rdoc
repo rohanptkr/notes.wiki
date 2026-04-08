@@ -166,8 +166,8 @@ What is the purpose of the /etc/hosts file?
 	
 Managing users, groups
  to create a user --> sudo useradd -m -G <group> <user>
--m
--G
+   -m --> create home dir for the user
+   -G ---> add suer to secondary group
  to delete a user --> sudo userdel -r amisha
  to create a group--> sudo groupadd developers
  to delete a group --> sudo groupdel developers 
