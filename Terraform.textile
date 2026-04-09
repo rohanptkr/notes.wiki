@@ -1,0 +1,185 @@
+1] What is terraform?
+Terraform is an Infrastructure as Code (IaC), that lets you define, provision, update, and destroy infrastructure using human‑readable configuration files instead of doing manual setup in cloud consoles.
+
+2] Terraform Lifecycle
+init → plan → apply → destroy
+init : Initializes the configuration and downloads the necessary providers and plugins.
+plan : This will allow you to preview the changes, that terraform will make to your infrastructure.
+apply : Applies the changes.
+destroy : Destroy the infrastructure, It removes all the resources defined in the configuration.
+
+3] Terraform Statefile
+Terraform state file is like taking the snapshot of your infrastructure, this file contains the detailed information about the resources.
+When you run terraform apply, the state file is automatically generated and updated. It is stored locally named terraform.tfstate.
+
+4] Local state vs Remote state
+local state : Terraform stores the state file on your local machine.
+Remote state : State is stored in a shared remote backend.
+
+Remote Backends -
+AWS S3 (+ DynamoDB locking)
+Azure Blob Storage
+Google Cloud Storage
+
+5] What is providers ?
+Terraform providers are plugins that allow Terraform to interact with cloud platforms.
+
+Syntax-
+provider "aws" {
+  region = "us-east-1"
+}
+
+6] Terraform import
+Terraform command imports existing resources into terraforms state. It allows you to manage resources that were created by other tools, eg:cloudformation
+Syntax - terraform import <resource Address> <Resource IP>
+
+7] Terraform Drift
+Terraform drift is when the state of your infrastructure differs from what's defined in your terraform configuration files. It happens mostly because of manual changes.
+
+8] Terraform state locking
+State locking is a mechanism in Terraform that prevents multiple users or processes from modifying the same state file at the same time.
+State locking ensures that only ONE Terraform operation can update the state file at a time.
+
+9] Terraform provisioners
+Provisioners help configure something after a resource is created.
+EG: Install software
+Copy files
+Run a simple command
+
+Types :
+local-exec provisioner - Runs commands on the machine where Terraform is running.
+you can use it for: 
+Print messages
+Trigger scripts
+Notify other systems
+Call APIs
+
+Syntax : 
+resource "aws_instance" "example" {
+  ami           = "ami-xxxx"
+  instance_type = "t2.micro"
+
+  provisioner "local-exec" {
+    command = "echo EC2 created successfully"
+  }
+}
+
+
+remote-exec provisioner - Runs commands inside the created server.
+You can use it for:
+Install packages
+Start services
+Run shell commands inside VM
+
+Syntax :
+resource "aws_instance" "example" {
+  ami           = "ami-xxxx"
+  instance_type = "t2.micro"
+  key_name      = "mykey"
+
+  connection {
+    type        = "ssh"
+    user        = "ubuntu"
+    private_key = file("mykey.pem")
+    host        = self.public_ip
+  }
+
+  provisioner "remote-exec" {
+    inline = [
+      "sudo apt update",
+      "sudo apt install -y nginx",
+      "sudo systemctl start nginx"
+    ]
+  }
+}
+
+
+file provisioner - Copies files from local machine to the server.
+You can use it for:
+Copy config files
+Copy scripts
+Copy certificates
+
+syntax :
+resource "aws_instance" "example" {
+  ami           = "ami-xxxx"
+  instance_type = "t2.micro"
+  key_name      = "mykey"
+
+  connection {
+    type        = "ssh"
+    user        = "ubuntu"
+    private_key = file("mykey.pem")
+    host        = self.public_ip
+  }
+
+  provisioner "file" {
+    source      = "app.conf"
+    destination = "/home/ubuntu/app.conf"
+  }
+}
+
+NOTE: Provisioners run AFTER a resource is created.
+
+10] Multi region/ multi cloud
+multi region : Creating infrastructure in more than one region of the same cloud provider.
+
+Syntax 
+provider "aws" {
+  region = "ap-south-1"   # Mumbai
+}
+
+provider "aws" {
+  alias  = "ireland"
+  region = "eu-west-1"
+}
+
+
+resource "aws_instance" "india_server" {
+  ami           = "ami-xxxx"
+  instance_type = "t2.micro"
+}
+
+resource "aws_instance" "ireland_server" {
+  provider      = aws.ireland
+  ami           = "ami-yyyy"
+  instance_type = "t2.micro"
+}
+
+Multi cloud : Using multiple cloud providers together in one Terraform project.
+
+syntax
+provider "aws" {
+  region = "ap-south-1"
+}
+
+provider "azurerm" {
+  features {}
+}
+
+resource "aws_instance" "aws_vm" {
+  ami           = "ami-xxxx"
+  instance_type = "t2.micro"
+}
+
+resource "azurerm_resource_group" "azure_rg" {
+  name     = "my-rg"
+  location = "East US"
+}
+
+11] terraform variables
+Terraform variables are used to parameterize infrastructure code and avoid hard‑coding values.
+you save the file named variables.tf file.
+
+syntax
+variable "instance_type" {
+  type    = string
+  default = "t2.micro"
+}
+
+12] terraform workspace
+Terraform workspace is a way to manage multiple environments (like dev, test, prod).
+1 code + multiple state files = workspaces
+why to use : To reuse the same Terraform code while keeping environment states isolated.
+
+syntax
