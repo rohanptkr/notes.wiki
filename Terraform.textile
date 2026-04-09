@@ -4,22 +4,42 @@ Terraform is an Infrastructure as Code (IaC), that lets you define, provision, u
 2] Terraform Lifecycle
 init → plan → apply → destroy
 init : Initializes the configuration and downloads the necessary providers and plugins.
+terraform init
 plan : This will allow you to preview the changes, that terraform will make to your infrastructure.
+terraform plan
 apply : Applies the changes.
+terraform apply
 destroy : Destroy the infrastructure, It removes all the resources defined in the configuration.
+terraform destroy
 
 3] Terraform Statefile
 Terraform state file is like taking the snapshot of your infrastructure, this file contains the detailed information about the resources.
 When you run terraform apply, the state file is automatically generated and updated. It is stored locally named terraform.tfstate.
 
+Terraform state commands : 
+terraform state list : List all the resources.
+terraform state show aws_instance.example : details of resources.
+terraform state rm aws_instance.example : remove resource from statefile.
+
 4] Local state vs Remote state
 local state : Terraform stores the state file on your local machine.
-Remote state : State is stored in a shared remote backend.
+Remote state : Remote State is stored in a shared remote backend.
+Backend Configuration : This will decide where to store the statefile.
 
 Remote Backends -
 AWS S3 (+ DynamoDB locking)
 Azure Blob Storage
 Google Cloud Storage
+
+Syntax 
+terraform {
+  backend "s3" {
+    bucket = "my-tf-state"
+    key    = "prod/terraform.tfstate"
+    region = "ap-south-1"
+  }
+}
+
 
 5] What is providers ?
 Terraform providers are plugins that allow Terraform to interact with cloud platforms.
@@ -179,7 +199,34 @@ variable "instance_type" {
 
 12] terraform workspace
 Terraform workspace is a way to manage multiple environments (like dev, test, prod).
-1 code + multiple state files = workspaces
+1 code + multiple state files = workspaces.
+
 why to use : To reuse the same Terraform code while keeping environment states isolated.
 
 syntax
+resource "aws_instance" "example" {
+  ami = "ami-xxxxxxxx"   # apna valid AMI ID daalo
+
+  instance_type = terraform.workspace == "prod"
+    ? "t3.large"
+    : "t2.micro"
+
+  tags = {
+    Name        = "server-${terraform.workspace}"
+
+-terraform workspace new dev
+-terraform workspace show
+
+13] terraform count : Number-based resource creation.
+
+Syntax
+resource "aws_instance" "example" {
+  count = 2
+}
+(Two EC2 will be created)
+
+commands :
+terraform fmt : Auto format the code
+terraform validate : Validate the logic and syntax
+
+14] terraform Modules
