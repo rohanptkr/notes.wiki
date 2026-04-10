@@ -361,8 +361,7 @@ sudo yum -y install terraform
 [root@ip-172-31-13-106 rohan]# cat main.tf
 provider "aws" {
         region = "ap-south-1"
-        #access_key = "AKIAZKDQYCBKDGJAD2X6"
-        #secret_key = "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"
+       
 access_key = var.access_key
 secret_key = var.secret_key
 }
