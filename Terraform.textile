@@ -356,11 +356,7 @@ sudo yum install -y yum-utils
 sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
 sudo yum -y install terraform
 
-Access key:
-AKIAZKDQYCBKDGJAD2X6
 
-Secret access key:
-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
 
 [root@ip-172-31-13-106 rohan]# cat main.tf
 provider "aws" {
