@@ -265,5 +265,374 @@ module "my_ec2" {
   instance_type
 
 
-Questions
+
+
+Notes :
+
+• Terraform plan -out=path.txt changes.terraform--> Keep changes in an out file
+
+• Terraform apply changes.terraform
+
+
+• We use variable to hide secrets as we dont want credentials in our git repository.
+
+• For and for-each loops ?
+• Variable type list is always ordered and returns value 0,1,2,3,4
+• Set variable is like a list but does not keep order
+
+Output
+
+• There is a backup of previous state in terraform.tfstate.backup
+• Terraform keeps the remote state of infra in terraf  orm.tfstate
+• When done terraform apply new tfstate and backup is written.
+
+• Terraform state can be saved on git and s3 (with a locking mechanism) or on terraform enterprise.
+•
+
+•
+
+• Tainting will destroy the resource and recreate it on the next apply. Unatint will undo the tainting.
+• Vaildate will validate your syntax
+
+
+
+
+• Terraform init downloads the provider
+• Terrafrom locko.hcl--> Lock file locks the version of provider
+• Tf.state file is stored on backend on github as it contains of confidential information.
+• Tfstate files stores information or current state resources created by terraform
+
+Resource "resource type" "resource name" {
+          Arguments
+}
+
+
+
+
+• Immutable infrastructure--> first destroy then create. Eg: you want to change the class of instance. So it will have to destroy the e
+• Mutable infra--> suppose i want to change a tag . So it will just update the instance tag
+
+
+
+How to pass variables to terraform file
+1. Terraform apply -var "key=value"
+2. Export TF_VAR_key=value
+
+
+Types of dependencies in terraform
+• Implicit --one resource is depended on another.
+• Explicit -- we can define
+
+• To change terraform lifecycle you can add this to main.tf
+Lifecycle {
+       Create_before_destroy= true
+}
+
+• You can also prevent destroying
+add this to main.tf
+Lifecycle {
+          Prevent_destroy= true
+}
+
+• You can also ignore changes of some file. Refer documents
+
+
+• Main.tf can be written like
+
+•
+
+• Output can be fetched like
+•
+
+• After terraform apply you can run command terraform output to see outputs
+
+• Terraform state list ---to check number of resources being created in state file
+
+
+
+
+• yum install terraform
+sudo yum install -y yum-utils
+sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
+sudo yum -y install terraform
+
+Access key:
+AKIAZKDQYCBKDGJAD2X6
+
+Secret access key:
+8/4vuqyMcjo6P+H0KwK/rpgNTjwBL5L4wvOq1NVH
+
+[root@ip-172-31-13-106 rohan]# cat main.tf
+provider "aws" {
+        region = "ap-south-1"
+        #access_key = "AKIAZKDQYCBKDGJAD2X6"
+        #secret_key = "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"
+access_key = var.access_key
+secret_key = var.secret_key
+}
+
+
+
+resource "aws_instance" "test1" {
+  ami           = "ami-0a4408457f9a03be3"
+  instance_type = "t2.micro"
+
+  tags = {
+    Name = "1st-offer"
+    time = "night"
+  }
+  lifecycle {
+    create_before_destroy = true
+  }
+
+}
+
+
+172.31.4.163
+172.31.6.78
+
+
+vi variables.tf
+variable "access_key" {
+  description = "AWS access key"
+  type = string
+}
+
+variable "secret_key" {
+  description = "AWS secret key"
+  type = string
+}
+
+vi terraform.tfvars
+access_key = "AKIAZKDQYCBKDGJAD2X6"
+secret_key = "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"
+
+
+
+vi outputs.tf
+output "instance_id" {
+  value = aws_instance.test1.id
+}
+
+output "instance_public_ip" {
+  value = aws_instance.test1.public_ip
+}
+
+vi security.tf
+resource "aws_security_group" "created-by-terraform" {
+    name        = "ec2-sg-new"
+    description = "Allow inbound traffic on port 22"
+    #vpc_id      = data.aws_vpc.default.id
+   
+    ingress {
+        description = "SSH from VPC"
+        from_port   = 22
+        to_port     = 22
+        protocol    = "tcp"
+        cidr_blocks = ["0.0.0.0/0"]
+        ipv6_cidr_blocks = ["::/0"]
+    }
+
+    egress {
+        from_port   = 0
+        to_port     = 0
+        protocol    = -1
+        cidr_blocks = ["0.0.0.0/0"]
+        ipv6_cidr_blocks = ["::/0"]
+    }
+}
+
+
+
+
+
+
+
+This is dynamic block for creating security group --> for each
+Iterator is to be used each time here it is port. So modify from_port value and to_port value.
+
+
+15. What is the Terraform State?
+Every time you run Terraform, it records information about what
+infrastructure it created in a Terraform state file.
+By default, when you run Terraform in the folder / some/ folder,
+Terraform creates the file /some/folder/terraform. tfstate.
+This file contains a custom JSON format that records a mapping from
+the Terraform resources in your configuration files to the
+
+What are the benefits of IaC?
+a. Automation We can bring up the servers with one script and scale up and down based on our load with the same script.
+b. Reusability of the code We can reuse the same code
+c. Versioning We can check it into version control and we get versioning. Now we can see an incremental history of who changed what, how is our infrastructure actually defined at any given point of time, and wehave this transparency of documentation IaC makes changes idempotent, consistent, repeatable, and predictable.
+
+
+
+• Terraform fmt--- validates the indentation
+
+22. What are the Providers?
+A provider in Terraform is a plugin that enables interaction with an API or service, allowing Terraform to manage resources on that platform. Providers are responsible for understanding API interactions and exposing resources.
+
+1. What Providers Do
+• Authenticate with cloud platforms and services
+• Define and manage resource types
+• Handle API communications
+• Translate Terraform configurations into API calls
+
+
+25. What is Provider initialization and why do we need?
+Initialization downloads and installs the provider's plugin so that it can later be executed.
+
+51. If your state file is too big and you want to list the resources from your state. What is the command? terraform state list
+
+53. What are Provisioners?
+If you need to do some initial setup on your instances, then provisioners let you upload files, run shell scripts, or install and trigger other software like configuration management tools, etc. 
+
+57. What is a remote-exec provisioner and when do we use it?
+This can be used to run a configuration management tool, bootstrap into a cluster, etc.
+
+59. What do we need to use a remote-exec?
+provisioner "remote-exec" { inline = [ "sudo amazon-linux-extras enable nginx1.12", "sudo yum -y install nginx", "sudo systemctl start nginx" ] } }
+
+60. When terraform mark the resources are tainted?
+If a resource successfully creates but fails during provisioning, Terraform will error and mark the resource as "tainted". A resource that is tainted has been physically created, but can't be considered safe to use since provisioning failed.
+
+61. You applied the infrastructure with terraform apply and you have some tainted resources. You run an execution plan now what happens to those tainted resources?
+When you generate your next execution plan, Terraform will not attempt to restart provisioning on the same resource because it isn't guaranteed to be safe. Instead, Terraform will remove any tainted resources and create new resources, attempting to provision them again after creation.
+
+63. How do you manually taint a resource?
+terraform taint resource.id
+
+108. How do you list the resources for the given name?
+terraform state list
+
+109. What is the command that shows the attributes of a single resource in the state file?
+terraform state show 'resource name'
+
+110. How do you do debugging terraform?
+Terraform has detailed logs which can be enabled by setting the TF_LOG environment variable to any value. This will cause detailed logs to appear on stderr. You can set TF_LOG to one of the log levels TRACE, DEBUG, INFO, WARN or ERROR to change the verbosity of the logs. TRACE is the most verbose and it is the default if TF_LOG is set to something other than a log level name.
+
+116. What is the command is used manually to upload a local state file to a remote state
+terraform state push
+
+131. What is a Terraform Module?
+A Terraform module is a set of Terraform configuration files in a single directory. Even a simple configuration consisting of a single directory with one or more .tf files is a module.
+
+167. What are implicit and explicit dependencies?
+Implicit dependency: By studying the resource attributes used in interpolation expressions, Terraform
+can automatically infer when one resource depends on another.
+
+Terraform uses this dependency information to determine the correct order in which to create the different resources. Implicit dependencies via interpolation expressions are the primary way to inform Terraform about these relationships, and should be used whenever possible.
+
+Explicit dependency: Sometimes there are dependencies between resources that are not visible to Terraform. The depends_on argument is accepted by any resource and accepts a list of resources to create explicit dependencies for.
+
+182. What is State Locking? If supported by your backend, Terraform will lock your state for all operations that could write state. This prevents others from acquiring the lock and potentially corrupting your state.
+
+
+
+180. What is local Backend? The local backend stores state on the local filesystem, locks that state using system APIs, and performs operations locally.
+
+// Example terraform { backend "local" { path = "relative/path/to/terraform.tfstate" } }
+
+8. terraform apply -lock=true #lock the state file so it can’t be modified by any other Terraform apply or modification action(possible only where backend allows locking)
+
+12. terraform providers #get information about providers used in current configuration
+
+Terraform State Manipulation
+1. terraform state show aws_instance.my_ec2 #show details stored in Terraform state for the resource 2. terraform state pull > terraform.tfstate #download and output terraform state to a file
+3. terraform state mv aws_iam_role.my_ssm_role module.custom_module #move a resource tracked via state to different module
+4. terraform state replace-provider hashicorp/aws registry.custom.com/aws #replace an existing provider with another
+6. terraform state rm aws_instance.myinstace #unmanage a resource, delete it from Terraform state file
+
+Credentials Management Never store credentials directly in a .tf file. This is a plain text file, and whoever has access to version control can easily gain access to the credentials.
+I recommend using environment variables as a first step to storing secrets.
+$ export AWS_ACCESS_KEY_ID=”accesskey”
+$ export AWS_SECRET_ACCESS_KEY=”secretkey”
+$ export AWS_DEFAULT_REGION=”ap-southeast2-"
+$ terraform plan
+
+
+• touch main.tf
+• Insert the code below and save it. Make sure to add your bucket name to the backend. Also, this is a very simple Terraform configuration file for this project, so no modules to keep it simple
+• Make sure to put in your bucket name and your table name here
+
+terraform {
+backend "s3" {
+bucket = "terraform-s3-state-0223"
+key = "my-terraform-project"
+region = "us-east-1"
+shared_credentials_file = "~/.aws/credentials"
+}
+}
+
+Why use a lookup Function?
+The lookup function can act as a search function for maps. It enables users to parse through any map and extract a specific value. For example, suppose your infrastructure configuration consists of multiple compute instances with different AMIs. You can create a map to store all the IDs of your different AMIs to maintain them as a single object.
+
+However, you will need a way to look up this map to retrieve the exact value you need. This is where the lookup function comes into play by allowing you to retrieve a specified AMI. Since the lookup function can be configured with a default value, it will not return an error even if the map does not have the specified key. In that case, the defined default value will be used in the configuration.
+
+
+# AMI Collection Map
+variable "ami_collection" {
+    type = map(string)
+
+
+    default = {
+      "ubuntu" = "ami-00ae935ce6c2aa534"
+      "amazon_linux" = "ami-00ae935ce6c2aa534"
+      "rhel_sql" = "ami-0fd0947c3f88732f8"
+      "windows_server_2019" = "ami-00ae935ce6c2aa534"
+      "windows_server_2022" = "ami-0f96fbe09adbebdc9"
+    }
+}
+
+
+# Selecting a available key (ubuntu)
+output "select_ami" {
+    value = lookup(var.ami_collection, "ubuntu", "ami-0de899d345371c9aa")
+}
+# Selecting an unavailable key
+output "select_ami_default" {
+    value = lookup(var.ami_collection, "ubuntu_server", "ami-0de899d345371c9aa")
+}
+
+
+
+
+##############################################################################
+Output
+############################################################################3#
+
+terraform plan
+
+Changes to Outputs:
+  + select_ami         = "ami-00ae935ce6c2aa534"
+  + select_ami_default = "ami-0de899d345371c9aa"
+
+Terraform config keeps details of the infrastructure
+Terraform state keeps track of the current state.
+
+
+Lifecycle argument block
+
+
+
+Provisioners
+There are two type of provisioners Local exec and Remote exec provisioners
+Moreover you can define when a provisioner can be triggered either during creation time or destroying time.
+
+
+
+Q】 To apply on a single new resource in terraform when you have multiple new resources defined. You can use the target option.
+=> Terraform apply -target=aws_s3_bucket.example
+
+terraform destroy -target=aws_instance.example   --> can be used to destroy a single resource
+
+
+
+https://github.com/iam-veeramalla/terraform-zero-to-hero
+
+
+
+When you run apply Terraform compares with the infra that it is there or not and what it needs to create with the state file.
+
+ 
 
