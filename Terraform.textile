@@ -404,8 +404,7 @@ variable "secret_key" {
 }
 
 vi terraform.tfvars
-access_key = "AKIAZKDQYCBKDGJAD2X6"
-secret_key = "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"
+
 
 
 
