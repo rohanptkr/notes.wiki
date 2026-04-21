@@ -11,4 +11,19 @@
 <img width="1033" height="386" alt="image" src="https://github.com/user-attachments/assets/a5b76da6-f264-4a00-8dca-94560b41329e" />
 
 4] List slicing
+
 <img width="737" height="520" alt="image" src="https://github.com/user-attachments/assets/f1d1f043-3c37-4c04-a33b-dbf0a75833ce" />
+<img width="669" height="324" alt="image" src="https://github.com/user-attachments/assets/e2ca9924-1f17-4424-b1c8-f1fdbb2b5d97" />
+<img width="658" height="213" alt="image" src="https://github.com/user-attachments/assets/bd51c625-3dec-46c5-a5d5-7908543cb08a" />
+
+finding in list
+<img width="739" height="384" alt="image" src="https://github.com/user-attachments/assets/8b29f4c2-a9e4-4704-877b-d8674879d5cc" />
+
+nested list
+<img width="1026" height="366" alt="image" src="https://github.com/user-attachments/assets/79c204a5-cd11-48ca-bc1e-f84c91c0dc79" />
+
+
+
+5] Function
+
+<img width="739" height="415" alt="image" src="https://github.com/user-attachments/assets/82b44e3b-4ff7-44e9-b4f9-fb1dae4edd74" />
