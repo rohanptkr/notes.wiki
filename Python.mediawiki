@@ -4,3 +4,11 @@
 
 2]
 <img width="1099" height="126" alt="image" src="https://github.com/user-attachments/assets/6aebe04d-27a3-4a3a-9614-bfdc0731638a" />
+
+3] Variables
+<img width="1074" height="347" alt="image" src="https://github.com/user-attachments/assets/db91f36a-64f9-451c-99ec-690752dfe379" />
+<img width="886" height="512" alt="image" src="https://github.com/user-attachments/assets/890588cd-47ee-433d-a852-ab03723817fa" />
+<img width="1033" height="386" alt="image" src="https://github.com/user-attachments/assets/a5b76da6-f264-4a00-8dca-94560b41329e" />
+
+4] List slicing
+<img width="737" height="520" alt="image" src="https://github.com/user-attachments/assets/f1d1f043-3c37-4c04-a33b-dbf0a75833ce" />
