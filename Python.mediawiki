@@ -1,2 +1,6 @@
 1] What is the output of the following python code?
 <img width="1110" height="483" alt="image" src="https://github.com/user-attachments/assets/aac1d3a6-86c5-4d52-ae82-7f2448e54db5" />
+
+
+2]
+<img width="1099" height="126" alt="image" src="https://github.com/user-attachments/assets/6aebe04d-27a3-4a3a-9614-bfdc0731638a" />
